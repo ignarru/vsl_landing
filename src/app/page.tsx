@@ -21,7 +21,6 @@ import Filtro, { urlCalendario, useFiltro } from "@/components/filtro";
 const DOLORES = [
   { cita: "La cuestión no es meter más plata en publicidad, porque ya lo hicimos. No damos abasto.", quien: "E-commerce, Uruguay" },
   { cita: "Por más que le ponga más plata a Meta, del otro lado no puede llevar a cabo.", quien: "E-commerce, Argentina" },
-  { cita: "Le hablan a las nueve y le contestan a las tres.", quien: "Mayorista con venta online" },
 ];
 
 const QUE_HAGO = [
@@ -122,7 +121,7 @@ export default function Home() {
             <div className="hero-texto">
               <h1>
                 Tu equipo no da abasto.{" "}
-                <span className="gris bloque">Enseñale a trabajar con IA.</span>
+                <span className="gris bloque">Yo le enseño a trabajar con IA.</span>
               </h1>
               <p className="hero-sub">
                 Consultoría mensual para que tu equipo use Claude Code y las herramientas nuevas de IA en

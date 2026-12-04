@@ -627,3 +627,5 @@ footer { border-top: 1px solid var(--linea); padding: 32px 0 110px; font-size: 1
 @media (max-width: 520px) {
   .precio-fila { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
+
+@media (min-width: 900px) { .citas.dos, .citas:has(> .cita:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
