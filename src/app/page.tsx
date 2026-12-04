@@ -162,6 +162,26 @@ export default function Home() {
           </div>
         </section>
 
+        {/* QUIÉN SOY: confianza sin casos de esta oferta (Diego Abreu, ujkjFS6Md3Q): experiencia
+            previa real + por qué el precio de lanzamiento y la salida. Clientes nombrados con OK de
+            Ignacio (04/12), sin decir cuántos. Inducort no va: todavía no está en producción. */}
+        <section className="seccion quien-soy">
+          <div className="contenedor caso-grid">
+            <div>
+              <h2 className="titulo">Hablás conmigo, Ignacio.</h2>
+              <p className="bajada">
+                Los sistemas de IA que armé hoy atienden a los clientes de Todo Préstamos, del lubricentro
+                Lit y de la academia de Andrea Scotta. Mi propio negocio lo manejo con Claude Code todos los días.
+              </p>
+              <p className="bajada">
+                La consultoría para equipos es lo nuevo. Por eso las primeras 3 empresas entran con precio de
+                lanzamiento y pueden irse al día 30 si el objetivo del primer mes no se cumplió por algo que
+                dependía de mí.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* QUÉ HAGO */}
         <section className="seccion stats-section">
           <div className="contenedor">
@@ -240,21 +260,6 @@ export default function Home() {
                 <h3>No es para vos si</h3>
                 <ul className="lista no">{NO.map((s) => <li key={s}>{s}</li>)}</ul>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* QUIÉN SOY */}
-        <section className="seccion quien-soy">
-          <div className="contenedor caso-grid">
-            <div>
-              <h2 className="titulo">Hablás conmigo, Ignacio.</h2>
-              <p className="bajada">
-                Trabajo solo y con pocas empresas a la vez. Uso Claude Code todos los días para manejar mi
-                propio negocio, y armé los sistemas de IA que hoy atienden a los clientes de negocios en
-                Argentina.
-              </p>
-              <p className="verificar">[VERIFICAR] ¿Lo decimos así? ¿Nombramos cuántos negocios o alguno en particular?</p>
             </div>
           </div>
         </section>
