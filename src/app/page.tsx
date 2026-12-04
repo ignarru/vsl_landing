@@ -208,7 +208,7 @@ export default function Home() {
         {/* QUÉ HAGO */}
         <section className="seccion stats-section">
           <div className="contenedor">
-            <h2 className="titulo">Qué hago con tu equipo.</h2>
+            <h2 className="titulo">Cómo es el programa.</h2>
             <div className="que-hago">
               {QUE_HAGO.map((q) => (
                 <div key={q.titulo} className="que">
