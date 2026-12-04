@@ -10,7 +10,7 @@ import Filtro, { urlCalendario, useFiltro } from "@/components/filtro";
      · Cliente: negocio online, 3 personas o más en el equipo, USD 20.000 o más por mes.
      · Servicio: el equipo adopta Claude Code y las herramientas nuevas de IA (configurar,
        capacitar, armar sus atajos, medir antes y después). NO se vende un agente de IA.
-     · Precio visible: desde USD 1.200 por mes. Mes a mes, pagado antes de empezar, mínimo 3.
+     · Precio: en su sección (#precio), no en el hero (04/12: el hero muestra un caso). Mínimo 3 meses.
      · Llamada de 15 minutos. El filtro (components/filtro.tsx) va ANTES del calendario.
    Estética: la de la v4 (globals.css). El elemento que manda es el filtro, en el hero.
 
@@ -23,25 +23,43 @@ const DOLORES = [
   { cita: "Por más que le ponga más plata a Meta, del otro lado no puede llevar a cabo.", quien: "E-commerce, Argentina" },
 ];
 
+const CASOS = [
+  {
+    quien: "Academia de Andrea Scotta",
+    logro: "De 10 horas a 27 segundos para contestar",
+    texto: "9 de cada 10 consultas se resuelven sin que Andrea tenga que intervenir, también de noche y los fines de semana.",
+  },
+  {
+    quien: "Lubricentro Lit",
+    logro: "El cliente pregunta por su auto y tiene la respuesta al instante",
+    texto: "Consulta el sistema del taller, contesta si el auto está listo, cotiza y le pasa al equipo solo lo que necesita a una persona.",
+  },
+  {
+    quien: "Inducort",
+    logro: "Cada presupuesto, cargado en la ficha del cliente",
+    texto: "Estamos poniendo en marcha el sistema que responde las consultas de cortinas metálicas y deja el pedido listo para cotizar.",
+  },
+];
+
 const QUE_HAGO = [
   {
-    titulo: "Configuro las herramientas",
-    texto: "Dejo Claude Code y las herramientas que convengan andando con lo que ya usa tu negocio: tus planillas, tu tienda, tus documentos.",
+    titulo: "Un programa paso a paso",
+    texto: "Clases grabadas que explican cada herramienta y cómo usarla en un negocio, desde configurarla hasta lo más técnico. Se van desbloqueando a medida que tu equipo avanza.",
   },
   {
-    titulo: "Capacito a tu equipo",
-    texto: "En encuentros semanales, con sus tareas de todos los días. No es un curso: cada uno sale usándolo en su trabajo.",
+    titulo: "Encuentros semanales en vivo",
+    texto: "Tu equipo trae las dudas y los problemas concretos de su trabajo, y los resolvemos juntos aplicados a tu negocio.",
   },
   {
-    titulo: "Armo los atajos de tu negocio",
-    texto: "Instrucciones listas para lo que tu equipo repite todas las semanas, para que lo resuelvan en minutos y siempre igual.",
+    titulo: "Masterclass nuevas todos los meses",
+    texto: "Sumo clases sobre los problemas que aparecen en los negocios que pasan por el programa. Tu equipo accede a todas.",
   },
 ];
 
 const PASOS = [
   { n: "1", titulo: "Llamada de 15 minutos", texto: "Me contás cómo trabaja tu equipo. Si puedo ayudarte, te digo cómo y cuánto cuesta. Si no, te digo qué haría yo en tu lugar.", nota: "Gratis" },
   { n: "2", titulo: "Hoja de alcance", texto: "Antes de arrancar firmamos el objetivo de cada mes y cómo se mide, qué incluye y qué no, y qué pone tu equipo.", nota: "Por escrito" },
-  { n: "3", titulo: "Encuentros semanales", texto: "Día y hora fijos. Construimos con tu equipo en vivo y te mando un resumen el mismo día.", nota: "1 o 2 por semana" },
+  { n: "3", titulo: "Programa y encuentros", texto: "Tu equipo avanza con las clases y, en un día y horario fijos, resolvemos en vivo sus dudas y los casos de tu negocio.", nota: "1 o 2 por semana" },
   { n: "4", titulo: "Informe mensual", texto: "Horas y tareas contra cómo estaban al empezar, y el objetivo del mes siguiente.", nota: "Todos los meses" },
 ];
 
@@ -60,11 +78,11 @@ const NO = [
 ];
 
 const FAQS = [
-  { q: "¿Cuánto cuesta?", a: "Desde USD 1.200 por mes con un encuentro por semana, y USD 2.000 con dos. Es el precio de lanzamiento para las 3 primeras empresas, y les queda fijo mientras sigan. Se paga cada mes antes de empezarlo." },
+  { q: "¿Cuánto cuesta?", a: "USD 1.200 al mes con un encuentro por semana, o USD 2.000 al mes con dos. El contrato es de 3 meses como mínimo y cada mes se paga al empezarlo. Es el precio de lanzamiento para las 3 primeras empresas, y les queda fijo mientras sigan." },
   { q: "¿Por qué un mínimo de 3 meses?", a: "Porque el primer mes se configura y se mide, y el cambio en el equipo se ve en el segundo y el tercero. Cada mes tiene su objetivo escrito, así sabés qué estás pagando." },
   { q: "¿Y si el primer mes no funciona?", a: "Si al día 30 no se cumplió el objetivo del primer mes por algo que dependía de mí, te podés ir sin pagar los meses que siguen." },
-  { q: "¿Cuánto tiempo le lleva a mi equipo?", a: "El encuentro semanal y una o dos horas por persona para aplicarlo en su trabajo. Además, alguien del equipo que haga de referente, con 3 a 5 horas por semana reservadas." },
-  { q: "Nadie en mi equipo sabe programar.", a: "No hace falta. Claude Code se usa escribiendo en castellano lo que necesitás. Les enseño a pedirle bien las cosas y a revisar lo que hace." },
+  { q: "¿Cuánto tiempo le lleva a mi equipo?", a: "Las clases del programa, el encuentro semanal y una o dos horas por persona para aplicarlo en su trabajo. Además, alguien del equipo que haga de referente, con 3 a 5 horas por semana reservadas." },
+  { q: "Nadie en mi equipo sabe programar.", a: "No hace falta: nadie escribe código. Les enseño a pedirle bien las cosas a la IA y a revisar lo que hace, con las tareas que ya hacen todos los días." },
   { q: "¿Qué herramientas se pagan aparte?", a: "Las cuentas de Claude o de la herramienta que elijamos, para cada persona que participa. Las paga tu negocio y quedan a tu nombre. En la llamada te digo cuánto sería en tu caso." },
   { q: "¿Voy a depender de vos?", a: "No. Todo lo que armamos queda en tus cuentas y en tus carpetas, y la idea es que tu equipo siga solo cuando terminemos." },
 ];
@@ -124,13 +142,14 @@ export default function Home() {
                 <span className="gris bloque">Yo le enseño a trabajar con IA.</span>
               </h1>
               <p className="hero-sub">
-                Consultoría mensual para que tu equipo use Claude Code y las herramientas nuevas de IA en
-                sus tareas de todos los días, sin saber programar: se usan escribiendo en castellano.
-                Configuro, capacito y medimos cuántas horas se liberan.
+                Un programa mensual para que tu equipo use Claude Code y las herramientas nuevas de IA en su
+                trabajo de todos los días: clases paso a paso y un encuentro por semana conmigo para resolver
+                lo de tu negocio. Lo que hoy les lleva horas pasa a llevar minutos, y cada mes medimos cuántas
+                horas le devolvimos a tu equipo.
               </p>
               <ul className="hero-datos">
                 <li><strong>Para negocios online</strong> con 3 personas o más que facturan desde USD 20.000 por mes</li>
-                <li><strong>Desde USD 1.200 por mes</strong>, mes a mes, con un objetivo escrito para cada uno</li>
+                <li><strong>De 10 horas a 27 segundos:</strong> lo que tardaba la academia de Andrea Scotta en contestarle a un alumno, y lo que tarda hoy</li>
               </ul>
               <div className="hero-acciones">
                 <a ref={ctaHero} href="#filtro" className="boton" data-cta="hero">
@@ -162,23 +181,27 @@ export default function Home() {
           </div>
         </section>
 
-        {/* QUIÉN SOY: confianza sin casos de esta oferta (Diego Abreu, ujkjFS6Md3Q): experiencia
-            previa real + por qué el precio de lanzamiento y la salida. Clientes nombrados con OK de
-            Ignacio (04/12), sin decir cuántos. Inducort no va: todavía no está en producción. */}
+        {/* CASOS: lo que logró cada cliente (pedido de Ignacio 04/12: nombrar los casos y qué
+            consiguió cada uno, sin decir cuántos clientes; Inducort en lugar de Todo Préstamos).
+            Números medidos en la plataforma de impacto el 08/11. Inducort todavía no está en
+            producción: se dice lo que hace, sin resultado. Más adelante: video testimonio. */}
         <section className="seccion quien-soy">
-          <div className="contenedor caso-grid">
-            <div>
-              <h2 className="titulo">Hablás conmigo, Ignacio.</h2>
-              <p className="bajada">
-                Los sistemas de IA que armé hoy atienden a los clientes de Todo Préstamos, del lubricentro
-                Lit y de la academia de Andrea Scotta. Mi propio negocio lo manejo con Claude Code todos los días.
-              </p>
-              <p className="bajada">
-                La consultoría para equipos es lo nuevo. Por eso las primeras 3 empresas entran con precio de
-                lanzamiento y pueden irse al día 30 si el objetivo del primer mes no se cumplió por algo que
-                dependía de mí.
-              </p>
+          <div className="contenedor">
+            <h2 className="titulo">Lo que ya logré con mis clientes.</h2>
+            <div className="que-hago casos">
+              {CASOS.map((c) => (
+                <div key={c.quien} className="que">
+                  <h3>{c.quien}</h3>
+                  <p className="caso-logro">{c.logro}</p>
+                  <p>{c.texto}</p>
+                </div>
+              ))}
             </div>
+            <p className="bajada casos-cierre">
+              Soy Ignacio, y mi propio negocio lo manejo con Claude Code todos los días. La consultoría para
+              equipos es lo nuevo: por eso las primeras 3 empresas entran con precio de lanzamiento y se pueden
+              ir al día 30 si el objetivo del primer mes no se cumplió por algo que dependía de mí.
+            </p>
           </div>
         </section>
 
@@ -223,7 +246,7 @@ export default function Home() {
         <section className="seccion" id="precio">
           <div className="contenedor precio-grid">
             <div>
-              <h2 className="titulo">El precio, antes de la llamada.</h2>
+              <h2 className="titulo">Cuánto cuesta.</h2>
               <p className="bajada">
                 Precio de lanzamiento para las 3 primeras empresas. Les queda fijo mientras sigan.
               </p>
@@ -231,14 +254,14 @@ export default function Home() {
             <div className="precio">
               <div className="precio-fila">
                 <span>Un encuentro por semana</span>
-                <strong className="num">USD 1.200 <small>por mes</small></strong>
+                <strong className="num">USD 1.200 <small>al mes</small></strong>
               </div>
               <div className="precio-fila">
                 <span>Dos encuentros por semana</span>
-                <strong className="num">USD 2.000 <small>por mes</small></strong>
+                <strong className="num">USD 2.000 <small>al mes</small></strong>
               </div>
               <ul className="precio-cond">
-                <li>Cada mes se paga antes de empezarlo. Mínimo 3 meses.</li>
+                <li>Contrato de 3 meses como mínimo. Cada mes se paga al empezarlo.</li>
                 <li className="garantia-linea">Si al día 30 no se cumplió el objetivo del primer mes por algo que dependía de mí, te podés ir.</li>
                 <li>Las cuentas de las herramientas se pagan aparte y quedan a tu nombre.</li>
               </ul>
