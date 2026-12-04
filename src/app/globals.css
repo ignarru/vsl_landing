@@ -496,3 +496,117 @@ footer { border-top: 1px solid var(--linea); padding: 32px 0 110px; font-size: 1
 @media (max-width: 899px) {
   .hero h1 { font-size: clamp(40px, 12.2vw, 68px); }
 }
+
+/* ═══ v5 (dic 2026): consultoría mensual, oferta B ═══════════════════════════════════════
+   El elemento que manda es el filtro de 3 preguntas, en el hero al lado de la promesa.
+   Todo lo demás queda quieto: líneas, aire, un solo color fuerte (el botón). */
+.hero-v5 { align-items: start; }
+.hero-v5 h1 .bloque { display: block; }
+.hero-datos { display: grid; gap: 0; margin: 28px 0 0; padding: 0; list-style: none; max-width: 540px; border-top: 1px solid var(--linea); }
+.hero-datos li { padding: 13px 0; border-bottom: 1px solid var(--linea); font-size: 16px; line-height: 1.45; color: var(--texto-2); }
+.hero-datos strong { color: var(--texto); font-weight: 600; }
+.hero-nota-chica { font-size: 14px; color: var(--texto-3); max-width: 240px; line-height: 1.4; }
+
+.filtro {
+  scroll-margin-top: 84px;
+  width: 100%; max-width: 460px; justify-self: end;
+  padding: 26px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(18, 28, 48, 0.96), rgba(10, 16, 28, 0.96));
+  border: 1px solid var(--linea-2);
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
+}
+.filtro-paso { margin: 0; padding: 0; border: 0; min-width: 0; }
+.filtro-cab { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--texto-2); }
+.filtro-progreso { font-variant-numeric: tabular-nums; color: var(--texto-3); }
+.filtro-barra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0 22px; }
+.filtro-barra i { height: 3px; border-radius: 3px; background: var(--linea-2); transition: background 0.2s ease; }
+.filtro-barra i.lleno { background: var(--acento); }
+.filtro-pregunta { margin: 0; padding: 0; font-family: var(--titulos); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; color: var(--texto); }
+.filtro-opciones { display: grid; gap: 10px; margin-top: 18px; }
+.filtro-op {
+  display: flex; align-items: center;
+  min-height: 52px; padding: 0 18px;
+  border-radius: 14px;
+  border: 1px solid var(--linea-2);
+  background: rgba(232, 238, 247, 0.03);
+  color: var(--texto); font-family: var(--cuerpo); font-size: 16px; font-weight: 500; text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.filtro-op:hover { border-color: var(--acento); background: rgba(42, 173, 216, 0.08); }
+.filtro-volver {
+  margin-top: 16px; padding: 6px 0;
+  background: none; border: 0; cursor: pointer;
+  font-family: var(--cuerpo); font-size: 14px; color: var(--texto-2);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.filtro-volver:hover { color: var(--texto); }
+.filtro-fin { display: grid; justify-items: start; }
+.filtro-titulo { margin: 0; font-family: var(--titulos); font-weight: 600; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; }
+.filtro-texto { margin: 12px 0 22px; font-size: 16px; color: var(--texto-2); }
+.filtro-fin .boton { width: 100%; }
+.boton-borde { background: transparent; color: var(--texto); border: 1px solid var(--linea-2); box-shadow: none; }
+.boton-borde:hover { background: rgba(232, 238, 247, 0.06); }
+@media (prefers-reduced-motion: no-preference) {
+  .filtro-paso, .filtro-fin { animation: fila-entra 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+
+/* Qué hago: cuatro columnas de texto, separadas por línea, sin tarjetas */
+.que-hago { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 56px; border-top: 1px solid var(--linea-2); }
+.que { padding: 26px 0; border-bottom: 1px solid var(--linea); }
+.que h3 { font-family: var(--titulos); font-size: 22px; letter-spacing: -0.02em; margin-bottom: 10px; }
+.que p { margin: 0; color: var(--texto-2); }
+.ejemplos { margin: 36px 0 0; max-width: 760px; font-size: 17px; color: var(--texto-3); }
+.ejemplos span { color: var(--texto); }
+
+/* Precio */
+.precio-grid { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.precio {
+  display: grid; padding: 30px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--fondo-3), var(--fondo-2));
+  border: 1px solid var(--linea-2);
+}
+.precio-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--linea); color: var(--texto-2); }
+.precio-fila:first-child { padding-top: 0; }
+.precio-fila strong { font-family: var(--titulos); font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -0.02em; color: var(--texto); white-space: nowrap; }
+.precio-fila small { font-family: var(--cuerpo); font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--texto-2); }
+.precio-cond { margin: 20px 0 26px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.precio-cond li { position: relative; padding-left: 26px; font-size: 15.5px; color: var(--texto-2); }
+.precio-cond li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+
+.quien-soy .verificar { display: inline-block; margin-top: 20px; }
+
+@media (min-width: 900px) {
+  .hero-v5 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; }
+  .que-hago { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; border-top: 0; }
+  .que { padding: 24px 0 0; border-bottom: 0; border-top: 1px solid var(--linea-2); }
+  .precio-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
+}
+@media (max-width: 899px) {
+  .hero-v5 h1 { font-size: clamp(38px, 10.6vw, 60px); line-height: 1.02; }
+  .filtro { justify-self: stretch; max-width: none; padding: 22px; }
+  .hero-datos { margin-top: 22px; }
+  .hero-datos li { font-size: 15px; padding: 11px 0; }
+  .hero-nota-chica { max-width: none; }
+  .que-hago { margin-top: 28px; }
+  .precio { padding: 22px; }
+  .precio-fila strong { font-size: 28px; }
+}
+
+@media (min-width: 900px) {
+  /* En compu el filtro está al lado: el botón del hero sobra. Queda la nota que lo explica. */
+  .hero-v5 .hero-acciones .boton { display: none; }
+  .hero-v5 .hero-acciones { margin-top: 24px; }
+  .hero-nota-chica { max-width: none; font-size: 15px; }
+}
+
+/* v5: la luz va en el azul de marca (#0D4EA3) solo. El detector de impeccable marca el cian
+   difuso sobre oscuro como vicio de página hecha con IA; el cian queda para el botón. */
+.luz {
+  background:
+    radial-gradient(ellipse 50% 45% at 72% 30%, rgba(13, 78, 163, 0.26), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 20% 10%, rgba(13, 78, 163, 0.18), transparent 70%);
+}
+.luz-abajo { background: radial-gradient(ellipse 55% 60% at 50% 70%, rgba(13, 78, 163, 0.28), transparent 70%); }

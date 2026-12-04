@@ -1,127 +1,83 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import CalculadoraVentas from "@/components/calculadora-ventas";
-import { CAL_BASE, buildCalUrl } from "@/lib/cal-link";
-import { getSid } from "@/lib/track";
+import Filtro from "@/components/filtro";
 
-/* ═══ LANDING v4.3 — oferta integral (nov 2026) ══════════════════════════════════════════
-   Oferta: obsidian/01 - Negocio/Oferta integral — IA en marketing, ventas y operación (2026-11).md
-     (⚠ marketing quedó FUERA el 03/11: la oferta es ventas + operación)
-   Investigación: obsidian/08 - Conocimiento/Landings — qué retiene y convierte (investigación nov 2026).md
-   Crítica impeccable + cro (04/11): .impeccable/critique/ — esta versión aplica todo lo que salió.
+/* ═══ LANDING v5 — consultoría mensual, oferta B (dic 2026) ════════════════════════════════
+   Oferta y decisiones: memoria project_diagnostico_negocio_2026_12_04 y la nota de la bóveda
+   «09 - Estrategia/Reestructuración — De agencia a consultoría y formación — 2026-10.md»
+   (bloque «Actualización 04/12»).
+     · Cliente: negocio online, 3 personas o más en el equipo, USD 20.000 o más por mes.
+     · Servicio: el equipo adopta Claude Code y las herramientas nuevas de IA (configurar,
+       capacitar, armar sus atajos, medir antes y después). NO se vende un agente de IA.
+     · Precio visible: desde USD 1.200 por mes. Mes a mes, pagado antes de empezar, mínimo 3.
+     · Llamada de 15 minutos. El filtro (components/filtro.tsx) va ANTES del calendario.
+   Estética: la de la v4 (globals.css). El elemento que manda es el filtro, en el hero.
 
-   Tipografías: Instrument Sans (títulos) + Hanken Grotesk (texto), ver layout.tsx.
-   Voz: primera persona, Ignacio ("pongo", "armo"). Un negocio de una persona: el trato es el diferencial.
-
-   Tracking (NO romper): selectores que mide lib/track.ts y solo los data-cta que acepta el
-   dashboard (nav, hero, calculadora, como, quiz).
-     .hero · .transform-section (prueba, ahora arriba) · #dolor · .stats-section (áreas)
-     #calculadora · #como · #diagnostico (para quién) · #faq · footer
-   El título y el botón del hero no se animan (LCP). Solo se anima el resumen, cuando se ve. */
-
-/** Tu WhatsApp para el plan B al calendario, en formato internacional sin "+" (ej. "5491112345678").
- *  Vacío = el link no aparece. ⏳ Ignacio tiene que pasarlo. */
-const WHATSAPP = "";
-const WA_TEXTO = encodeURIComponent("Hola Ignacio, vi tu página y quiero consultarte por mi negocio.");
+   Tracking (NO romper): lib/track.ts mide por selector. data-cta solo acepta nav, hero,
+   calculadora, como, quiz. Los botones de la página llevan al filtro (#filtro); el único
+   link a cal.com es el del filtro, con data-cta="quiz". */
 
 const DOLORES = [
-  { cita: "La cuestión no es meter más plata en publicidad, porque ya lo hicimos. No damos abasto.", quien: "E-commerce · Uruguay" },
-  { cita: "Por más que le ponga más plata a Meta, del otro lado no puede llevar a cabo.", quien: "E-commerce · Argentina" },
+  { cita: "La cuestión no es meter más plata en publicidad, porque ya lo hicimos. No damos abasto.", quien: "E-commerce, Uruguay" },
+  { cita: "Por más que le ponga más plata a Meta, del otro lado no puede llevar a cabo.", quien: "E-commerce, Argentina" },
   { cita: "Le hablan a las nueve y le contestan a las tres.", quien: "Mayorista con venta online" },
 ];
 
+const QUE_HAGO = [
+  {
+    titulo: "Configuro las herramientas",
+    texto: "Dejo Claude Code y las herramientas que convengan andando con lo que ya usa tu negocio: tus planillas, tu tienda, tus documentos.",
+  },
+  {
+    titulo: "Capacito a tu equipo",
+    texto: "En encuentros semanales, con sus tareas de todos los días. No es un curso: cada uno sale usándolo en su trabajo.",
+  },
+  {
+    titulo: "Armo los atajos de tu negocio",
+    texto: "Instrucciones listas para lo que tu equipo repite todas las semanas, para que lo resuelvan en minutos y siempre igual.",
+  },
+  {
+    titulo: "Medimos el antes y el después",
+    texto: "Al empezar medimos cuánto tarda cada tarea. Cada mes te paso un informe con las horas que se liberaron.",
+  },
+];
+
 const PASOS = [
-  { n: "01", titulo: "Llamada", texto: "Me contás cómo vende tu negocio hoy y vemos si tiene sentido trabajar juntos. Si no lo tiene, te lo digo ahí.", nota: "Gratis" },
-  { n: "02", titulo: "Diagnóstico", texto: "Te muestro el mapa de tus ventas y tu operación: dónde se pierde plata y tiempo, y por dónde conviene empezar.", nota: "Gratis" },
-  { n: "03", titulo: "Un área por vez", texto: "Arrancamos por la que más pierde, con un objetivo medible por mes. Primero lo armo yo, después lo hacemos juntos y al final lo maneja tu equipo.", nota: "Encuentros fijos" },
-  { n: "04", titulo: "Medición", texto: "Cada mes te paso un informe con tus números contra cómo estaban al empezar. Todo queda a tu nombre: cuentas, datos y sistemas.", nota: "Todos los meses" },
+  { n: "1", titulo: "Llamada de 15 minutos", texto: "Me contás cómo trabaja tu equipo. Si puedo ayudarte, te digo cómo y cuánto cuesta. Si no, te digo qué haría yo en tu lugar.", nota: "Gratis" },
+  { n: "2", titulo: "Hoja de alcance", texto: "Antes de arrancar firmamos el objetivo de cada mes y cómo se mide, qué incluye y qué no, y qué pone tu equipo.", nota: "Por escrito" },
+  { n: "3", titulo: "Encuentros semanales", texto: "Día y hora fijos. Construimos con tu equipo en vivo y te mando un resumen el mismo día.", nota: "1 o 2 por semana" },
+  { n: "4", titulo: "Informe mensual", texto: "Horas y tareas contra cómo estaban al empezar, y el objetivo del mes siguiente.", nota: "Todos los meses" },
 ];
 
 const SI = [
-  "Tenés un negocio online que ya vende todos los días",
-  "Ponés plata en pauta y entran más consultas de las que tu equipo contesta",
-  "Decidís vos, o tus socios están en la llamada",
+  "Tenés un negocio online: tienda, cursos o servicios digitales",
+  "Trabajan con vos 3 personas o más, y la mayor parte del trabajo es en la compu",
+  "El negocio factura USD 20.000 o más por mes",
   "Querés que tu equipo aprenda a usarlo, no depender de alguien para siempre",
 ];
 
 const NO = [
+  "Trabajás solo o con una persona",
+  "Buscás un bot que atienda tu WhatsApp sin que tu equipo cambie nada",
   "Sos una agencia o un desarrollador buscando cómo hacerlo",
-  "Recién empezás y todavía no hay ventas que recuperar",
-  "Buscás un bot de respuestas automáticas para salir del paso",
-  "Tu rubro es apuestas, préstamos o cobranza (WhatsApp no los permite)",
+  "Tu equipo no puede reservar unas horas por semana para aprender",
 ];
 
 const FAQS = [
-  { q: "¿Cuánto cuesta?", a: "Depende de qué trabajemos primero y con qué ritmo. Lo vemos en la llamada con tus números, y el diagnóstico es gratis: sabés qué conviene hacer antes de pagar nada." },
-  { q: "¿Cuánto tiempo me lleva a mí?", a: "Un encuentro fijo por semana (o dos, si querés ir más rápido) y alguien de tu equipo que le dedique unas horas. El trabajo pesado lo hago yo, sobre todo al principio." },
-  { q: "Ya lo intentamos solos y no funcionó.", a: "Es lo más común. Casi siempre falla por empezar por la herramienta y no por el problema. Primero medimos dónde se pierde la plata y recién después construimos, un área por vez." },
-  { q: "¿Y si la IA le responde mal a un cliente?", a: "Lo pruebo con consultas reales antes de salir, responde solo con la información de tu negocio y le pasa la conversación a una persona cuando no sabe o cuando el cliente lo pide." },
-  { q: "¿Voy a depender de vos para siempre?", a: "No. Todo queda a tu nombre: tus cuentas, tus datos, tus sistemas. Y el programa termina con tu equipo manejándolo solo. Esa es la idea." },
-  { q: "¿Y si no funciona?", a: "Si al final del primer mes el objetivo que acordamos no está funcionando, te podés ir y te devuelvo los meses que no usaste." },
-  { q: "¿Me pueden bloquear el WhatsApp?", a: "Trabajo con la API oficial de WhatsApp y respetando sus reglas, que es lo que evita los bloqueos. Si ya te pasó, lo vemos en la llamada." },
-  { q: "¿Tengo que cambiar los sistemas que uso?", a: "No. Trabajo arriba de lo que ya tenés: tu tienda, tu WhatsApp, tus planillas, tu sistema de gestión." },
+  { q: "¿Cuánto cuesta?", a: "Desde USD 1.200 por mes con un encuentro por semana, y USD 2.000 con dos. Es el precio de lanzamiento para las 3 primeras empresas, y les queda fijo mientras sigan. Se paga cada mes antes de empezarlo." },
+  { q: "¿Por qué un mínimo de 3 meses?", a: "Porque el primer mes se configura y se mide, y el cambio en el equipo se ve en el segundo y el tercero. Cada mes tiene su objetivo escrito, así sabés qué estás pagando." },
+  { q: "¿Y si el primer mes no funciona?", a: "Si al día 30 no se cumplió el objetivo del primer mes por algo que dependía de mí, te podés ir sin pagar los meses que siguen." },
+  { q: "¿Cuánto tiempo le lleva a mi equipo?", a: "El encuentro semanal y una o dos horas por persona para aplicarlo en su trabajo. Además, alguien del equipo que haga de referente, con 3 a 5 horas por semana reservadas." },
+  { q: "Nadie en mi equipo sabe programar.", a: "No hace falta. Claude Code se usa escribiendo en castellano lo que necesitás. Les enseño a pedirle bien las cosas y a revisar lo que hace." },
+  { q: "¿Qué herramientas se pagan aparte?", a: "Las cuentas de Claude o de la herramienta que elijamos, para cada persona que participa. Las paga tu negocio y quedan a tu nombre. En la llamada te digo cuánto sería en tu caso." },
+  { q: "¿Voy a depender de vos?", a: "No. Todo lo que armamos queda en tus cuentas y en tus carpetas, y la idea es que tu equipo siga solo cuando terminemos." },
 ];
 
-const usd = (n: number) => "US$ " + Math.round(n).toLocaleString("es-AR");
-
-/** Todo el negocio funcionando sin que el dueño esté encima: el resumen que recibe a la mañana.
- *  Números de EJEMPLO, rotulados así. Sin montos de plata: la crítica del 04/11 marcó que
- *  "vendido ayer US$ 1.840" contradecía a la calculadora (US$ 575 recuperable por MES).
- *  SIN animación (Ignacio, 04/11: "es muy mala, y en mobile ni se ve"): el resumen quieto cuenta
- *  lo mismo y carga más rápido. */
-function ResumenDia() {
-  const filas: [string, string, string][] = [
-    ["Ventas", "38 consultas respondidas", "a cualquier hora"],
-    ["Ventas", "9 ventas cerradas", "sin que nadie toque el chat"],
-    ["Ventas", "12 clientes retomados", "de los que no habían comprado"],
-    ["Operación", "23 pedidos actualizados", "y avisados al cliente"],
-    ["Operación", "14 pagos conciliados", "contra las ventas del día"],
-  ];
-  return (
-    <div className="resumen" aria-label="Ejemplo del resumen diario que recibe el dueño">
-      <div className="resumen-cab">
-        <span className="punto" />
-        <div>
-          <strong>Resumen de ayer</strong>
-          <span>Te llega a las 8:00 · ejemplo</span>
-        </div>
-      </div>
-      <ul className="resumen-lista">
-        {filas.map(([area, que, detalle]) => (
-          <li key={que}>
-            <span className="resumen-area">{area}</span>
-            <span className="resumen-que">
-              <strong>{que}</strong> {detalle}
-            </span>
-            <span className="resumen-ok" aria-hidden="true">✓</span>
-          </li>
-        ))}
-      </ul>
-      <div className="resumen-pie">
-        <span>Horas que no tuviste que poner vos</span>
-        <strong className="num">6 h</strong>
-      </div>
-    </div>
-  );
-}
-
 export default function Home() {
-  // Link a cal.com con la atribución del visitante (utm + lp_sid). El script inline del <head>
-  // (lib/cta-boot.ts) ya resolvió esta URL antes de hidratar: se reusa para no cambiar el link.
-  const [calUrl, setCalUrl] = useState(CAL_BASE);
-  useEffect(() => {
-    const w = window as unknown as { __lpCalUrl?: string };
-    setCalUrl(w.__lpCalUrl || buildCalUrl({ sid: getSid() }));
-  }, []);
-
   const [abierta, setAbierta] = useState<number | null>(null);
 
-  // La pérdida que el visitante armó en la calculadora: el cierre se la devuelve.
-  const [perdida, setPerdida] = useState<number | null>(null);
-
-  // Botón fijo del celu: aparece recién cuando el botón del hero sale de pantalla (antes lo
-  // duplicaba y tapaba el resumen desde el primer segundo).
+  // Botón fijo del celu: aparece recién cuando el botón del hero sale de pantalla.
   const ctaHero = useRef<HTMLAnchorElement>(null);
   const [fijoVisible, setFijoVisible] = useState(false);
   useEffect(() => {
@@ -130,8 +86,6 @@ export default function Home() {
     io.observe(ctaHero.current);
     return () => io.disconnect();
   }, []);
-
-  const waUrl = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${WA_TEXTO}` : null;
 
   return (
     <>
@@ -144,90 +98,51 @@ export default function Home() {
           </a>
           <div className="nav-links">
             <a href="#como">Cómo trabajo</a>
+            <a href="#precio">Precio</a>
             <a href="#faq">Preguntas</a>
           </div>
-          <a href={calUrl} target="_blank" rel="noopener noreferrer" className="boton boton-chico" data-cta="nav">
-            Diagnóstico gratis
+          <a href="#filtro" className="boton boton-chico" data-cta="nav">
+            Ver si es para mi negocio
           </a>
         </div>
       </nav>
 
       <main>
-        {/* HERO: la promesa + todo el negocio funcionando */}
+        {/* HERO: el dolor, para quién es, el precio y el filtro al lado */}
         <section className="hero">
           <div className="luz" aria-hidden="true" />
-          <div className="contenedor hero-grid">
+          <div className="contenedor hero-grid hero-v5">
             <div className="hero-texto">
-              <p className="hero-pre">Consultoría de IA para negocios online</p>
               <h1>
-                {/* "funciona solo." nunca se parte (Ignacio, 04/11); la segunda frase arranca en su renglón. */}
-                Tu negocio vende y <span className="junto">funciona solo.</span>{" "}
-                <span className="gris bloque">Vos te ocupás de hacerlo crecer.</span>
+                Tu equipo no da abasto.{" "}
+                <span className="gris bloque">Enseñale a trabajar con IA.</span>
               </h1>
               <p className="hero-sub">
-                Pongo IA a atender tu WhatsApp e Instagram, a seguir a los que no compraron, a actualizar
-                pedidos y a conciliar cobros. Empiezo por donde más plata perdés hoy.
+                Consultoría mensual para que tu equipo use Claude Code y las herramientas nuevas de IA en
+                sus tareas de todos los días. Configuro, capacito y medimos cuántas horas se liberan.
               </p>
-              <div className="hero-acciones">
-                <a ref={ctaHero} href={calUrl} target="_blank" rel="noopener noreferrer" className="boton" data-cta="hero">
-                  Quiero mi diagnóstico gratis
-                </a>
-                {waUrl && (
-                  <a href={waUrl} target="_blank" rel="noopener noreferrer" className="link-wa">
-                    o escribime por WhatsApp
-                  </a>
-                )}
-              </div>
-              <p className="hero-nota">Hablás conmigo, Ignacio. La llamada y el diagnóstico no tienen costo.</p>
-            </div>
-            <ResumenDia />
-          </div>
-          <div className="contenedor">
-            <div className="sobre">
-              <span>Trabajo sobre lo que ya usás</span>
-              <ul>
-                {["WhatsApp", "Instagram", "Tiendanube", "Shopify", "Mercado Libre", "Mercado Pago"].map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
+              <ul className="hero-datos">
+                <li><strong>Para negocios online</strong> con 3 personas o más que facturan desde USD 20.000 por mes</li>
+                <li><strong>Desde USD 1.200 por mes</strong>, mes a mes, con un objetivo escrito para cada uno</li>
               </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* PRUEBA, arriba: la mitad de la gente no llega a la mitad de la página.
-            Sin números de antes/después (04/11): el "antes" nunca se midió y no se inventa. Si algún
-            día se mide un caso, va acá. */}
-        <section className="seccion transform-section">
-          <div className="contenedor caso-grid">
-            <div>
-              <h2 className="titulo">Esto ya está funcionando.</h2>
-              <p className="bajada">
-                Hay negocios donde los agentes que armé atienden a sus clientes todos los días: responden,
-                cotizan y le pasan el caso a una persona cuando hace falta.
-              </p>
-              <div className="datos">
-                <div className="dato"><strong>24/7</strong><span>atendiendo, también de noche y los fines de semana</span></div>
-                <div className="dato"><strong>~1 min</strong><span>lo que tarda en responderle a un cliente</span></div>
-                <div className="dato"><strong>100 %</strong><span>tuyo: cuentas, datos y sistemas a tu nombre</span></div>
+              <div className="hero-acciones">
+                <a ref={ctaHero} href="#filtro" className="boton" data-cta="hero">
+                  Ver si es para mi negocio
+                </a>
+                <span className="hero-nota-chica">Respondés 3 preguntas y, si encaja, elegís día para una llamada de 15 minutos conmigo.</span>
               </div>
             </div>
-            <figure className="caso">
-              <p className="caso-rubro">Caso · Lubricentro · Argentina</p>
-              <blockquote>
-                Le entran entre 70 y 80 WhatsApps por día. El agente responde las consultas,
-                cotiza con el stock del sistema y le pasa a una persona lo que necesita criterio.
-              </blockquote>
-            </figure>
+            <Filtro />
           </div>
         </section>
 
-        {/* EL PROBLEMA */}
+        {/* EL PROBLEMA, en palabras de dueños */}
         <section className="seccion" id="dolor">
           <div className="contenedor">
-            <h2 className="titulo">Más pauta ya no es más ventas.</h2>
+            <h2 className="titulo">Entra más trabajo. El equipo es el mismo.</h2>
             <p className="bajada">
-              Entran más consultas, el equipo es el mismo, y las que no se contestan a tiempo se van con
-              otro. Te lo resumo con frases que me dijeron dueños en llamadas este año:
+              Contratar más gente cuesta y tarda. Lo que cambió este año es que tu equipo puede hacer en
+              minutos tareas que hoy le llevan horas, si sabe cómo. Frases que me dijeron dueños en llamadas:
             </p>
             <div className="citas">
               {DOLORES.map((d) => (
@@ -240,51 +155,30 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ÁREAS: ventas y operación + el resultado para el dueño */}
+        {/* QUÉ HAGO */}
         <section className="seccion stats-section">
           <div className="contenedor">
-            <h2 className="titulo">Dónde pongo IA en tu negocio.</h2>
-            <div className="areas">
-              <div className="area">
-                <div className="vineta vineta-ventas" aria-hidden="true">
-                  <div className="mini-msj">¿Hacen envíos a Rosario?</div>
-                  <div className="mini-msj agente">Sí, llega en 48 h. ¿Te paso el link?</div>
+            <h2 className="titulo">Qué hago con tu equipo.</h2>
+            <div className="que-hago">
+              {QUE_HAGO.map((q) => (
+                <div key={q.titulo} className="que">
+                  <h3>{q.titulo}</h3>
+                  <p>{q.texto}</p>
                 </div>
-                <p className="area-num">01 · Vender</p>
-                <h3>Ventas</h3>
-                <p>Respuesta en un minuto en WhatsApp, Instagram y la web, seguimiento de lo que no se cerró, reparto de consultas y recompra.</p>
-              </div>
-              <div className="area">
-                <div className="vineta vineta-op" aria-hidden="true">
-                  <div><span>#1043</span><b className="ok">Pagado</b></div>
-                  <div><span>#1044</span><b>En camino</b></div>
-                  <div><span>#1045</span><b className="ok">Pagado</b></div>
-                </div>
-                <p className="area-num">02 · Entregar y cobrar</p>
-                <h3>Operación</h3>
-                <p>Estado de pedidos y envíos, stock en un solo lugar, pagos conciliados solos y las tareas repetitivas del equipo.</p>
-              </div>
-              <div className="area">
-                <div className="vineta vineta-vos" aria-hidden="true">
-                  <div><span>Ventas de la semana</span><b className="ok">+18 %</b></div>
-                  <div><span>Horas en el chat</span><b>−22 h</b></div>
-                  <div><span>Consultas sin responder</span><b className="ok">0</b></div>
-                  <em>ejemplo</em>
-                </div>
-                <p className="area-num">03 · El resultado</p>
-                <h3>Vos</h3>
-                <p>Menos horas apagando incendios, un reporte cada mañana y decisiones con números, no a ojo. Más tiempo para hacer crecer el negocio.</p>
-              </div>
+              ))}
             </div>
+            <p className="ejemplos">
+              Por ejemplo: <span>contestar reclamos con el tono de la marca</span>, <span>cargar y corregir
+              productos en la tienda</span>, <span>armar el reporte de ventas de la semana</span>,{" "}
+              <span>ordenar pedidos y envíos en una planilla</span>.
+            </p>
           </div>
         </section>
-
-        <CalculadoraVentas calUrl={calUrl} onCambio={setPerdida} />
 
         {/* CÓMO TRABAJO */}
         <section className="seccion" id="como">
           <div className="contenedor">
-            <h2 className="titulo">Un área por vez, con un objetivo por mes.</h2>
+            <h2 className="titulo">Un objetivo por mes, escrito y medido.</h2>
             <ol className="pasos">
               {PASOS.map((p) => (
                 <li key={p.n} className="paso">
@@ -295,14 +189,33 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <div className="garantia">
-              <p>
-                <strong>Si el primer mes no funciona, te podés ir.</strong> Si el objetivo que acordamos
-                no se cumple, te devuelvo los meses que no usaste.
+          </div>
+        </section>
+
+        {/* PRECIO, a la vista (decidido 04/12, como prueba) */}
+        <section className="seccion" id="precio">
+          <div className="contenedor precio-grid">
+            <div>
+              <h2 className="titulo">El precio, antes de la llamada.</h2>
+              <p className="bajada">
+                Precio de lanzamiento para las 3 primeras empresas. Les queda fijo mientras sigan.
               </p>
-              <a href={calUrl} target="_blank" rel="noopener noreferrer" className="boton" data-cta="como">
-                Quiero mi diagnóstico gratis
-              </a>
+            </div>
+            <div className="precio">
+              <div className="precio-fila">
+                <span>Un encuentro por semana</span>
+                <strong className="num">USD 1.200 <small>por mes</small></strong>
+              </div>
+              <div className="precio-fila">
+                <span>Dos encuentros por semana</span>
+                <strong className="num">USD 2.000 <small>por mes</small></strong>
+              </div>
+              <ul className="precio-cond">
+                <li>Cada mes se paga antes de empezarlo. Mínimo 3 meses.</li>
+                <li>Si al día 30 no se cumplió el objetivo del primer mes por algo que dependía de mí, te podés ir.</li>
+                <li>Las cuentas de las herramientas se pagan aparte y quedan a tu nombre.</li>
+              </ul>
+              <a href="#filtro" className="boton" data-cta="como">Ver si es para mi negocio</a>
             </div>
           </div>
         </section>
@@ -320,6 +233,21 @@ export default function Home() {
                 <h3>No es para vos si</h3>
                 <ul className="lista no">{NO.map((s) => <li key={s}>{s}</li>)}</ul>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* QUIÉN SOY */}
+        <section className="seccion quien-soy">
+          <div className="contenedor caso-grid">
+            <div>
+              <h2 className="titulo">Hablás conmigo, Ignacio.</h2>
+              <p className="bajada">
+                Trabajo solo y con pocas empresas a la vez. Uso Claude Code todos los días para manejar mi
+                propio negocio, y armé los sistemas de IA que hoy atienden a los clientes de negocios en
+                Argentina.
+              </p>
+              <p className="verificar">[VERIFICAR] ¿Lo decimos así? ¿Nombramos cuántos negocios o alguno en particular?</p>
             </div>
           </div>
         </section>
@@ -350,25 +278,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CIERRE: le devuelve al visitante el número que armó en la calculadora */}
+        {/* CIERRE */}
         <section className="cierre">
           <div className="luz luz-abajo" aria-hidden="true" />
           <div className="contenedor centro">
-            <h2 className="titulo grande">
-              {perdida
-                ? <>Con tus números, se te van <span className="perdida">{usd(perdida)}</span> por mes. <span className="gris">Veamos cómo recuperarlos.</span></>
-                : <>Veamos dónde está perdiendo plata tu negocio.</>}
-            </h2>
-            <p className="bajada">Una llamada conmigo y un diagnóstico, sin costo. Si no tiene sentido trabajar juntos, te lo digo.</p>
+            <h2 className="titulo grande">Veamos qué tareas de tu equipo se pueden hacer en minutos.</h2>
+            <p className="bajada">Tres preguntas, una llamada de 15 minutos conmigo, y te digo si puedo ayudarte.</p>
             <div className="cierre-acciones">
-              <a href={calUrl} target="_blank" rel="noopener noreferrer" className="boton" data-cta="quiz">
-                Quiero mi diagnóstico gratis
-              </a>
-              {waUrl && (
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" className="link-wa">
-                  o escribime por WhatsApp
-                </a>
-              )}
+              <a href="#filtro" className="boton" data-cta="quiz">Ver si es para mi negocio</a>
             </div>
           </div>
         </section>
@@ -381,22 +298,18 @@ export default function Home() {
             <a href="/privacidad.html">Privacidad</a>
             <a href="/terminos.html">Términos</a>
           </nav>
-          <span>© 2026 · Buenos Aires, Argentina</span>
+          <span>© 2026, Buenos Aires, Argentina</span>
         </div>
       </footer>
 
-      {/* Botón fijo abajo, solo en celular, recién cuando el del hero ya pasó. data-cta="nav":
-          es el mismo acceso persistente. */}
       <a
-        href={calUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#filtro"
         className={`boton fijo${fijoVisible ? " visible" : ""}`}
         data-cta="nav"
         aria-hidden={!fijoVisible}
         tabIndex={fijoVisible ? 0 : -1}
       >
-        Quiero mi diagnóstico gratis
+        Ver si es para mi negocio
       </a>
     </>
   );

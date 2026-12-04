@@ -30,13 +30,14 @@ const KEY_NO_TRACK = "iabyia_no_track";
  *  Se mapea por selector para no tener que ensuciar page.tsx con ids nuevos. */
 const SECCIONES: [string, string][] = [
   ["hero", ".hero"],
-  ["stats", ".stats-section"],
-  ["calculadora", "#calculadora"],
+  ["filtro", "#filtro"],
   ["dolor", "#dolor"],
-  ["transformacion", ".transform-section"],
+  ["stats", ".stats-section"],
   ["como", "#como"],
-  ["faq", "#faq"],
+  ["precio", "#precio"],
   ["diagnostico", "#diagnostico"],
+  ["quien", ".quien-soy"],
+  ["faq", "#faq"],
   ["footer", "footer"],
 ];
 
