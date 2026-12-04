@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Filtro from "@/components/filtro";
+import Filtro, { urlCalendario, useFiltro } from "@/components/filtro";
 
 /* ═══ LANDING v5 — consultoría mensual, oferta B (dic 2026) ════════════════════════════════
    Oferta y decisiones: memoria project_diagnostico_negocio_2026_12_04 y la nota de la bóveda
@@ -36,10 +36,6 @@ const QUE_HAGO = [
   {
     titulo: "Armo los atajos de tu negocio",
     texto: "Instrucciones listas para lo que tu equipo repite todas las semanas, para que lo resuelvan en minutos y siempre igual.",
-  },
-  {
-    titulo: "Medimos el antes y el después",
-    texto: "Al empezar medimos cuánto tarda cada tarea. Cada mes te paso un informe con las horas que se liberaron.",
   },
 ];
 
@@ -76,16 +72,27 @@ const FAQS = [
 
 export default function Home() {
   const [abierta, setAbierta] = useState<number | null>(null);
+  const filtro = useFiltro();
 
-  // Botón fijo del celu: aparece recién cuando el botón del hero sale de pantalla.
+  // Botón fijo del celu: aparece recién cuando el botón del hero sale de pantalla, y se esconde
+  // mientras hay un filtro o el botón de precio en pantalla (si no, son dos botones cian juntos).
   const ctaHero = useRef<HTMLAnchorElement>(null);
-  const [fijoVisible, setFijoVisible] = useState(false);
+  const [heroPasado, setHeroPasado] = useState(false);
+  const [algoEnPantalla, setAlgoEnPantalla] = useState(false);
   useEffect(() => {
     if (!ctaHero.current) return;
-    const io = new IntersectionObserver((e) => setFijoVisible(!e[0].isIntersecting && e[0].boundingClientRect.top < 0));
+    const io = new IntersectionObserver((e) => setHeroPasado(!e[0].isIntersecting && e[0].boundingClientRect.top < 0));
     io.observe(ctaHero.current);
-    return () => io.disconnect();
+    const vistos = new Set<Element>();
+    const io2 = new IntersectionObserver((es) => {
+      for (const e of es) { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); }
+      setAlgoEnPantalla(vistos.size > 0);
+    });
+    document.querySelectorAll(".filtro, .precio .boton").forEach((el) => io2.observe(el));
+    return () => { io.disconnect(); io2.disconnect(); };
   }, []);
+  const noCalifica = filtro.terminado && !filtro.ok;
+  const fijoVisible = heroPasado && !algoEnPantalla && !noCalifica;
 
   return (
     <>
@@ -119,7 +126,8 @@ export default function Home() {
               </h1>
               <p className="hero-sub">
                 Consultoría mensual para que tu equipo use Claude Code y las herramientas nuevas de IA en
-                sus tareas de todos los días. Configuro, capacito y medimos cuántas horas se liberan.
+                sus tareas de todos los días, sin saber programar: se usan escribiendo en castellano.
+                Configuro, capacito y medimos cuántas horas se liberan.
               </p>
               <ul className="hero-datos">
                 <li><strong>Para negocios online</strong> con 3 personas o más que facturan desde USD 20.000 por mes</li>
@@ -132,7 +140,7 @@ export default function Home() {
                 <span className="hero-nota-chica">Respondés 3 preguntas y, si encaja, elegís día para una llamada de 15 minutos conmigo.</span>
               </div>
             </div>
-            <Filtro />
+            <Filtro f={filtro} id="filtro" />
           </div>
         </section>
 
@@ -212,10 +220,10 @@ export default function Home() {
               </div>
               <ul className="precio-cond">
                 <li>Cada mes se paga antes de empezarlo. Mínimo 3 meses.</li>
-                <li>Si al día 30 no se cumplió el objetivo del primer mes por algo que dependía de mí, te podés ir.</li>
+                <li className="garantia-linea">Si al día 30 no se cumplió el objetivo del primer mes por algo que dependía de mí, te podés ir.</li>
                 <li>Las cuentas de las herramientas se pagan aparte y quedan a tu nombre.</li>
               </ul>
-              <a href="#filtro" className="boton" data-cta="como">Ver si es para mi negocio</a>
+              <a href="#filtro-cierre" className="boton" data-cta="como">Ver si es para mi negocio</a>
             </div>
           </div>
         </section>
@@ -284,8 +292,8 @@ export default function Home() {
           <div className="contenedor centro">
             <h2 className="titulo grande">Veamos qué tareas de tu equipo se pueden hacer en minutos.</h2>
             <p className="bajada">Tres preguntas, una llamada de 15 minutos conmigo, y te digo si puedo ayudarte.</p>
-            <div className="cierre-acciones">
-              <a href="#filtro" className="boton" data-cta="quiz">Ver si es para mi negocio</a>
+            <div className="cierre-filtro">
+              <Filtro f={filtro} id="filtro-cierre" />
             </div>
           </div>
         </section>
@@ -303,13 +311,14 @@ export default function Home() {
       </footer>
 
       <a
-        href="#filtro"
+        href={filtro.ok ? urlCalendario(filtro.resp) : "#filtro"}
+        {...(filtro.ok ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         className={`boton fijo${fijoVisible ? " visible" : ""}`}
-        data-cta="nav"
+        data-cta={filtro.ok ? "quiz" : "nav"}
         aria-hidden={!fijoVisible}
         tabIndex={fijoVisible ? 0 : -1}
       >
-        Ver si es para mi negocio
+        {filtro.ok ? "Elegir día y hora" : "Ver si es para mi negocio"}
       </a>
     </>
   );
