@@ -100,7 +100,7 @@ export default function Home() {
       for (const e of es) { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); }
       setAlgoEnPantalla(vistos.size > 0);
     });
-    document.querySelectorAll(".filtro, .cierre .boton").forEach((el) => io2.observe(el));
+    document.querySelectorAll(".filtro, .cierre .boton, footer").forEach((el) => io2.observe(el));
     return () => { io.disconnect(); io2.disconnect(); };
   }, []);
   const noCalifica = filtro.terminado && !filtro.ok;
