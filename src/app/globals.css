@@ -642,3 +642,14 @@ footer { border-top: 1px solid var(--linea); padding: 32px 0; font-size: 14px; c
 @media (min-width: 900px) and (min-height: 640px) {
   .hero { min-height: calc(100svh - 63px); display: flex; align-items: center; }
 }
+
+/* v5.10 (05/12): en el iPhone el título se veía chico y el texto de apoyo grande. Título más
+   grande, apoyo un escalón abajo, y el texto del hero ocupa la pantalla entera para que el
+   filtro no asome desde el principio (aparece al bajar o al tocar el botón). */
+@media (max-width: 899px) {
+  .hero-v5 h1 { font-size: clamp(46px, 13.4vw, 64px); line-height: 0.98; letter-spacing: -0.045em; }
+  .hero-sub { font-size: 16px; line-height: 1.55; margin-top: 18px; }
+  .hero-datos li { font-size: 14px; }
+  .hero-nota-chica { font-size: 13px; }
+  .hero-v5 .hero-texto { min-height: calc(100svh - 63px - 44px); display: flex; flex-direction: column; justify-content: center; }
+}
