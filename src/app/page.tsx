@@ -133,13 +133,12 @@ export default function Home() {
             <div className="hero-texto">
               <h1>
                 Tu equipo no da abasto.{" "}
-                <span className="gris bloque">Yo le enseño a trabajar con IA.</span>
+                <span className="gris bloque">Con IA puede hacer más y vender más, sin sumar gente.</span>
               </h1>
               <p className="hero-sub">
-                Un programa mensual para que tu equipo use Claude Code y las herramientas nuevas de IA en su
-                trabajo de todos los días: clases paso a paso y un encuentro por semana conmigo para resolver
-                lo de tu negocio. Lo que hoy les lleva horas pasa a llevar minutos, y cada mes medimos cuántas
-                horas le devolvimos a tu equipo.
+                Le enseño a tu equipo a usar Claude Code y las herramientas nuevas de IA, y armamos juntos los
+                sistemas que tu negocio necesita: menos horas en tareas repetidas, menos gastos y más ventas.
+                Cada mes medimos cuánto tiempo y cuánta plata le ahorramos a tu negocio, y cuánto ganó.
               </p>
               <ul className="hero-datos">
                 <li><strong>Para negocios online</strong> con 3 personas o más que facturan desde USD 20.000 por mes</li>
@@ -164,7 +163,7 @@ export default function Home() {
           <div className="contenedor">
             <h2 className="titulo">Lo que ya logré con mis clientes.</h2>
             <p className="bajada">
-              Soy Ignacio. Estos son sistemas de IA que armé para otros negocios, y el mío lo manejo con
+              Soy Ignacio Arruvito. Estos son sistemas de IA que armé para otros negocios, y el mío lo manejo con
               Claude Code todos los días.
             </p>
             <div className="que-hago casos">
@@ -191,11 +190,6 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <p className="ejemplos">
-              Por ejemplo: <span>contestar reclamos con el tono de la marca</span>, <span>cargar y corregir
-              productos en la tienda</span>, <span>armar el reporte de ventas de la semana</span>,{" "}
-              <span>ordenar pedidos y envíos en una planilla</span>.
-            </p>
           </div>
         </section>
 
@@ -278,7 +272,7 @@ export default function Home() {
             <a href="/privacidad.html">Privacidad</a>
             <a href="/terminos.html">Términos</a>
           </nav>
-          <span>© 2026, Buenos Aires, Argentina</span>
+          <span>© 2027, Buenos Aires, Argentina</span>
         </div>
       </footer>
 
