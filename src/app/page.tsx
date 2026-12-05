@@ -133,7 +133,7 @@ export default function Home() {
             <div className="hero-texto">
               <h1>
                 Tu equipo no da abasto.{" "}
-                <span className="gris bloque">Con IA puede hacer más y vender más, sin sumar gente.</span>
+                <span className="gris bloque">La IA sí.</span>
               </h1>
               <p className="hero-sub">
                 Le enseño a tu equipo a usar Claude Code y las herramientas nuevas de IA, y armamos juntos los
