@@ -634,3 +634,9 @@ footer { border-top: 1px solid var(--linea); padding: 32px 0 110px; font-size: 1
 .casos .caso-logro { color: var(--texto, #f2f5fa); font-weight: 600; font-size: 1.05rem; line-height: 1.35; margin: 6px 0 8px; text-wrap: pretty; }
 .casos h3 { color: #7fa8d6; font-size: 0.95rem; font-weight: 500; }
 .casos-cierre { margin-top: 40px; max-width: 64ch; }
+
+/* v5.8 (05/12): en compu el hero ocupa la pantalla entera, así el título de la sección
+   siguiente no asoma cortado abajo. En celu el hero ya es más alto que la pantalla. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .hero { min-height: calc(100svh - 63px); display: flex; align-items: center; }
+}
