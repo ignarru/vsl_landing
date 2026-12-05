@@ -19,11 +19,6 @@ import Filtro, { urlCalendario, useFiltro } from "@/components/filtro";
    calculadora, como, quiz. Los botones de la página llevan al filtro (#filtro); el único
    link a cal.com es el del filtro, con data-cta="quiz". */
 
-const DOLORES = [
-  { cita: "La cuestión no es meter más plata en publicidad, porque ya lo hicimos. No damos abasto.", quien: "E-commerce, Uruguay" },
-  { cita: "Por más que le ponga más plata a Meta, del otro lado no puede llevar a cabo.", quien: "E-commerce, Argentina" },
-];
-
 const CASOS = [
   {
     quien: "Academia de Andrea Scotta",
@@ -160,24 +155,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* EL PROBLEMA, en palabras de dueños */}
-        <section className="seccion" id="dolor">
-          <div className="contenedor">
-            <h2 className="titulo">Entra más trabajo. El equipo es el mismo.</h2>
-            <p className="bajada">
-              Contratar más gente cuesta y tarda. Lo que cambió este año es que tu equipo puede hacer en
-              minutos tareas que hoy le llevan horas, si sabe cómo. Frases que me dijeron dueños en llamadas:
-            </p>
-            <div className="citas">
-              {DOLORES.map((d) => (
-                <figure key={d.cita} className="cita">
-                  <blockquote>“{d.cita}”</blockquote>
-                  <figcaption>{d.quien}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* CASOS: lo que logró cada cliente (pedido de Ignacio 04/12: nombrar los casos y qué
             consiguió cada uno, sin decir cuántos clientes; Inducort en lugar de Todo Préstamos).
