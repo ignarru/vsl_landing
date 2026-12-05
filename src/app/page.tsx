@@ -10,7 +10,8 @@ import Filtro, { urlCalendario, useFiltro } from "@/components/filtro";
      · Cliente: negocio online, 3 personas o más en el equipo, USD 20.000 o más por mes.
      · Servicio: el equipo adopta Claude Code y las herramientas nuevas de IA (configurar,
        capacitar, armar sus atajos, medir antes y después). NO se vende un agente de IA.
-     · Precio: en su sección (#precio), no en el hero (04/12: el hero muestra un caso). Mínimo 3 meses.
+     · Precio: NO en la landing (05/12, Ignacio). Se muestra a quien califica, en el resultado del
+       filtro, antes del calendario (Diego Abreu: «me agenda gente que ya sabe el precio»).
      · Llamada de 15 minutos. El filtro (components/filtro.tsx) va ANTES del calendario.
    Estética: la de la v4 (globals.css). El elemento que manda es el filtro, en el hero.
 
@@ -37,7 +38,7 @@ const CASOS = [
   {
     quien: "Inducort",
     logro: "Cada presupuesto, cargado en la ficha del cliente",
-    texto: "Estamos poniendo en marcha el sistema que responde las consultas de cortinas metálicas y deja el pedido listo para cotizar.",
+    texto: "El sistema responde las consultas de cortinas metálicas y deja cada pedido listo para cotizar.",
   },
 ];
 
@@ -78,7 +79,6 @@ const NO = [
 ];
 
 const FAQS = [
-  { q: "¿Cuánto cuesta?", a: "USD 1.200 al mes con un encuentro por semana, o USD 2.000 al mes con dos. El contrato es de 3 meses como mínimo y cada mes se paga al empezarlo. Es el precio de lanzamiento para las 3 primeras empresas, y les queda fijo mientras sigan." },
   { q: "¿Por qué un mínimo de 3 meses?", a: "Porque el primer mes se configura y se mide, y el cambio en el equipo se ve en el segundo y el tercero. Cada mes tiene su objetivo escrito, así sabés qué estás pagando." },
   { q: "¿Y si el primer mes no funciona?", a: "Si al día 30 no se cumplió el objetivo del primer mes por algo que dependía de mí, te podés ir sin pagar los meses que siguen." },
   { q: "¿Cuánto tiempo le lleva a mi equipo?", a: "Las clases del programa, el encuentro semanal y una o dos horas por persona para aplicarlo en su trabajo. Además, alguien del equipo que haga de referente, con 3 a 5 horas por semana reservadas." },
@@ -105,7 +105,7 @@ export default function Home() {
       for (const e of es) { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); }
       setAlgoEnPantalla(vistos.size > 0);
     });
-    document.querySelectorAll(".filtro, .precio .boton").forEach((el) => io2.observe(el));
+    document.querySelectorAll(".filtro, .cierre .boton").forEach((el) => io2.observe(el));
     return () => { io.disconnect(); io2.disconnect(); };
   }, []);
   const noCalifica = filtro.terminado && !filtro.ok;
@@ -122,7 +122,6 @@ export default function Home() {
           </a>
           <div className="nav-links">
             <a href="#como">Cómo trabajo</a>
-            <a href="#precio">Precio</a>
             <a href="#faq">Preguntas</a>
           </div>
           <a href="#filtro" className="boton boton-chico" data-cta="nav">
@@ -149,7 +148,6 @@ export default function Home() {
               </p>
               <ul className="hero-datos">
                 <li><strong>Para negocios online</strong> con 3 personas o más que facturan desde USD 20.000 por mes</li>
-                <li><strong>De 10 horas a 27 segundos:</strong> lo que tardaba la academia de Andrea Scotta en contestarle a un alumno, y lo que tarda hoy</li>
               </ul>
               <div className="hero-acciones">
                 <a ref={ctaHero} href="#filtro" className="boton" data-cta="hero">
@@ -188,6 +186,10 @@ export default function Home() {
         <section className="seccion quien-soy">
           <div className="contenedor">
             <h2 className="titulo">Lo que ya logré con mis clientes.</h2>
+            <p className="bajada">
+              Soy Ignacio. Estos son sistemas de IA que armé para otros negocios, y el mío lo manejo con
+              Claude Code todos los días.
+            </p>
             <div className="que-hago casos">
               {CASOS.map((c) => (
                 <div key={c.quien} className="que">
@@ -197,11 +199,6 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <p className="bajada casos-cierre">
-              Soy Ignacio, y mi propio negocio lo manejo con Claude Code todos los días. La consultoría para
-              equipos es lo nuevo: por eso las primeras 3 empresas entran con precio de lanzamiento y se pueden
-              ir al día 30 si el objetivo del primer mes no se cumplió por algo que dependía de mí.
-            </p>
           </div>
         </section>
 
@@ -242,33 +239,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PRECIO, a la vista (decidido 04/12, como prueba) */}
-        <section className="seccion" id="precio">
-          <div className="contenedor precio-grid">
-            <div>
-              <h2 className="titulo">Cuánto cuesta.</h2>
-              <p className="bajada">
-                Precio de lanzamiento para las 3 primeras empresas. Les queda fijo mientras sigan.
-              </p>
-            </div>
-            <div className="precio">
-              <div className="precio-fila">
-                <span>Un encuentro por semana</span>
-                <strong className="num">USD 1.200 <small>al mes</small></strong>
-              </div>
-              <div className="precio-fila">
-                <span>Dos encuentros por semana</span>
-                <strong className="num">USD 2.000 <small>al mes</small></strong>
-              </div>
-              <ul className="precio-cond">
-                <li>Contrato de 3 meses como mínimo. Cada mes se paga al empezarlo.</li>
-                <li className="garantia-linea">Si al día 30 no se cumplió el objetivo del primer mes por algo que dependía de mí, te podés ir.</li>
-                <li>Las cuentas de las herramientas se pagan aparte y quedan a tu nombre.</li>
-              </ul>
-              <a href="#filtro-cierre" className="boton" data-cta="como">Ver si es para mi negocio</a>
-            </div>
-          </div>
-        </section>
 
         {/* PARA QUIÉN */}
         <section className="seccion" id="diagnostico">
@@ -319,9 +289,7 @@ export default function Home() {
           <div className="contenedor centro">
             <h2 className="titulo grande">Veamos qué tareas de tu equipo se pueden hacer en minutos.</h2>
             <p className="bajada">Tres preguntas, una llamada de 15 minutos conmigo, y te digo si puedo ayudarte.</p>
-            <div className="cierre-filtro">
-              <Filtro f={filtro} id="filtro-cierre" />
-            </div>
+            <a href="#filtro" className="boton" data-cta="como">Ver si es para mi negocio</a>
           </div>
         </section>
       </main>

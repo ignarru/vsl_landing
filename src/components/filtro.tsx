@@ -179,8 +179,9 @@ export default function Filtro({ f, id }: { f: EstadoFiltro; id: string }) {
         <div className="filtro-fin">
           <p className="filtro-titulo" ref={fin} tabIndex={-1} aria-live="polite">Tu negocio encaja. Elegí día y hora.</p>
           <p className="filtro-texto">
-            Es una llamada de 15 minutos conmigo. Conectate desde la compu y tené a mano cuánto factura tu
-            negocio por mes y qué tareas le comen más horas a tu equipo.
+            Es una llamada de 15 minutos conmigo. Para que lo sepas antes: el programa cuesta desde USD 1.200
+            al mes, con un contrato de 3 meses como mínimo. Conectate desde la compu y tené a mano qué tareas
+            le comen más horas a tu equipo.
           </p>
           <a href={urlCalendario(f.resp)} target="_blank" rel="noopener noreferrer" className="boton" data-cta="quiz">
             Elegir día y hora
