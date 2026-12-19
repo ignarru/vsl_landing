@@ -5,8 +5,11 @@ import { buildCalUrl } from "@/lib/cal-link";
 import { getSid, trackQuizFin, trackQuizPaso } from "@/lib/track";
 
 /* ═══ Filtro antes del calendario (oferta B, dic 2026) ════════════════════════════════════
-   Decidido por Ignacio el 04/12: califica quien tiene 3 personas o más en el equipo Y factura
-   USD 20.000 o más por mes. El tipo de negocio se pregunta para medir, no corta.
+   Regla vigente (Ignacio, 19/12): califica quien factura USD 10.000 o más por mes, tenga el
+   equipo que tenga. La facturación es lo único que corta; el equipo y el tipo de negocio se
+   preguntan para medir y para que lleguen a la llamada, no cortan.
+   (Antes, 04/12: 3 personas o más Y USD 20.000 o más. Dejaba afuera, por ejemplo, a quien
+   factura más de USD 50.000 con 1 o 2 personas.)
    Quien no califica NO ve el calendario: ve un recurso gratis y deja el mail en el hub.
 
    El estado vive en la página (useFiltro) porque el filtro aparece dos veces: en el hero y en
@@ -61,7 +64,7 @@ const RECURSOS = "https://recursos.iabyia.com.ar";
 const KEY = "iabyia_filtro";
 
 export function califica(r: string[]): boolean {
-  return r.length === 3 && r[1] !== "1-2" && (r[2] === "20-50k" || r[2] === "50k+");
+  return r.length === 3 && r[2] !== "<10k";
 }
 
 export function urlCalendario(r: string[]): string {
@@ -194,7 +197,7 @@ export default function Filtro({ f, id }: { f: EstadoFiltro; id: string }) {
         <div className="filtro-fin">
           <p className="filtro-titulo" ref={fin} tabIndex={-1} aria-live="polite">Todavía no es para tu negocio.</p>
           <p className="filtro-texto">
-            Por ahora trabajo con equipos más grandes. Mientras tanto, tengo guías y plantillas gratis para
+            Por ahora trabajo con negocios que ya facturan más. Mientras tanto, tengo guías y plantillas gratis para
             empezar a usar IA en tu negocio: dejás tu mail y las usás hoy.
           </p>
           <a href={RECURSOS} target="_blank" rel="noopener noreferrer" className="boton boton-borde">
